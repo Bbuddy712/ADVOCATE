@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net allowing public access since login system is removed
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

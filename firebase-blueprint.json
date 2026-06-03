@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "एक क्लाइंट द्वारा बुक की गई कानूनी परामर्श अपॉइंटमेंट",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "क्लाइंट का पूरा नाम"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "क्लाइंट का मोबाइल नंबर"
+        },
+        "email": {
+          "type": "string",
+          "description": "क्लाइंट का ईमेल आईडी"
+        },
+        "city": {
+          "type": "string",
+          "description": "क्लाइंट का शहर"
+        },
+        "caseType": {
+          "type": "string",
+          "description": "कानूनी मामले का प्रकार"
+        },
+        "description": {
+          "type": "string",
+          "description": "मामले या समस्या का विवरण"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "अपॉइंटमेंट की तारीख"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "पसंदीदा समय स्लॉट"
+        },
+        "amount": {
+          "type": "number",
+          "description": "परामर्श शुल्क (₹500)"
+        },
+        "paymentId": {
+          "type": "string",
+          "description": "रेज़रपे भुगतान आईडी"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "success", "failed"],
+          "description": "भुगतान की वर्तमान स्थिति"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "भुगतान का माध्यम (UPI, Card, Net Banking)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "अपॉइंटमेंट स्वीकृति की स्थिति"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "निर्माण का समय"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "संशोधन का समय"
+        }
+      },
+      "required": ["fullName", "mobile", "email", "city", "caseType", "description", "date", "timeSlot", "status", "paymentStatus"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "अधिवक्ता के लिए क्लाइंट द्वारा दी गई समीक्षा",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "समीक्षक का नाम"
+        },
+        "rating": {
+          "type": "number",
+          "description": "रेटिंग (1 से 5 सितारे)"
+        },
+        "comment": {
+          "type": "string",
+          "description": "समीक्षा और अनुभव"
+        },
+        "caseType": {
+          "type": "string",
+          "description": "मामले का विषय"
+        },
+        "date": {
+          "type": "string",
+          "description": "समीक्षा की तिथि"
+        },
+        "isApproved": {
+          "type": "boolean",
+          "description": "क्या समीक्षा सार्वजनिक रूप से स्वीकृत है"
+        }
+      },
+      "required": ["fullName", "rating", "comment", "caseType", "date", "isApproved"]
+    },
+    "Advocate": {
+      "title": "Advocate",
+      "description": "सहयोगी अधिवक्ता जो फर्म से जुड़े हैं",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "अधिवक्ता का नाम"
+        },
+        "qualification": {
+          "type": "string",
+          "description": "शैक्षणिक योग्यता"
+        },
+        "experience": {
+          "type": "number",
+          "description": "अनुभव (वर्षों में)"
+        },
+        "specialization": {
+          "type": "string",
+          "description": "विशेषज्ञता क्षेत्र"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "मोबाइल नंबर"
+        },
+        "email": {
+          "type": "string",
+          "description": "ईमेल आईडी"
+        }
+      },
+      "required": ["fullName", "qualification", "experience", "specialization", "mobile"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "परामर्श अपॉइंटमेंट की सूची"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "समीक्षाओं की सूची"
+    },
+    "/advocates/{advocateId}": {
+      "schema": "Advocate",
+      "description": "सहयोगी अधिवक्ताओं की सूची"
+    }
+  }
+}

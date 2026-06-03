@@ -1,0 +1,6 @@
+{
+  "name": "अधिवक्ता रघुवीर सिंह - कानूनी परामर्श",
+  "description": "28 वर्षों के कानूनी अनुभव के साथ सिविल, आपराधिक, और भूमि विवादों हेतु विश्वसनीय परामर्श और ऑनलाइन अपॉइंटमेंट पोर्टल।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
